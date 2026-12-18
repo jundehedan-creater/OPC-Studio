@@ -1,0 +1,344 @@
+.opc-studio-composer {
+  width: 100%;
+  min-width: 0;
+  color: var(--foreground);
+}
+.opc-studio-composer .sc-demo-note {
+  margin: 12px 6px 0;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.opc-studio-composer button,
+.opc-studio-composer input,
+.opc-studio-composer textarea,
+.opc-studio-composer select {
+  font: inherit;
+}
+.opc-studio-composer button {
+  cursor: pointer;
+}
+.opc-studio-composer button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+.opc-studio-composer :is(button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.opc-studio-composer .sc-frame {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px 10px 18px;
+  border-radius: 36px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.opc-studio-composer .sc-editor {
+  flex: 1;
+  min-width: 0;
+  min-height: 28px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding: 3px 0;
+  font-size: 17px;
+  line-height: 1.5;
+  outline: none;
+  background: transparent;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.opc-studio-composer .sc-editor [data-placeholder],
+.opc-studio-composer .sc-editor::placeholder {
+  color: var(--muted-foreground);
+}
+.opc-studio-composer .sc-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  align-self: flex-end;
+}
+.opc-studio-composer .sc-more {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--foreground);
+  align-self: flex-end;
+}
+.opc-studio-composer .sc-more svg {
+  width: 22px;
+  height: 22px;
+}
+.opc-studio-composer .sc-think-wrap {
+  position: relative;
+}
+.opc-studio-composer .sc-think {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 6px;
+  color: var(--muted-foreground);
+  background: transparent;
+  border: 0;
+  border-radius: 18px;
+  font-size: 14px;
+}
+.opc-studio-composer .sc-think svg:first-child {
+  width: 20px;
+  height: 20px;
+}
+.opc-studio-composer .sc-think svg:last-child {
+  width: 13px;
+  height: 13px;
+}
+.opc-studio-composer .sc-think:hover,
+.opc-studio-composer .sc-think[aria-expanded="true"] {
+  color: var(--foreground);
+  background: var(--muted);
+}
+.opc-studio-composer .sc-send {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--primary-foreground);
+  background: var(--primary);
+  transition: transform 160ms ease-out;
+}
+.opc-studio-composer .sc-send svg {
+  width: 23px;
+  height: 23px;
+}
+.opc-studio-composer .sc-send:not(:disabled):hover {
+  transform: translateY(-2px);
+}
+.opc-studio-composer .sc-levels {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  z-index: 40;
+  width: 160px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--popover);
+  color: var(--popover-foreground);
+  box-shadow: 0 12px 36px color-mix(in srgb, var(--background) 80%, transparent);
+}
+.opc-studio-composer .sc-levels button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font-size: 14px;
+}
+.opc-studio-composer .sc-levels button:hover,
+.opc-studio-composer .sc-levels button[aria-pressed="true"] {
+  background: var(--muted);
+}
+.opc-studio-composer .sc-settings {
+  margin-top: 18px;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--card);
+}
+.opc-studio-composer .sc-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.opc-studio-composer .sc-settings-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+.opc-studio-composer .sc-settings :is(button:not(.sc-levels button)) {
+  background: transparent;
+  color: var(--muted-foreground);
+  border: 0;
+  padding: 4px 0;
+  font-size: 12px;
+}
+.opc-studio-composer .sc-settings button:hover {
+  color: var(--foreground);
+}
+.opc-studio-composer .sc-scale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.opc-studio-composer .sc-scale > span {
+  color: var(--muted-foreground);
+  margin-left: auto;
+}
+.opc-studio-composer select,
+.opc-studio-composer .sc-field input,
+.opc-studio-composer .sc-field textarea {
+  min-width: 0;
+  width: 100%;
+  color: var(--foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.opc-studio-composer .sc-scale select {
+  width: auto;
+  padding: 5px 24px 5px 9px;
+}
+.opc-studio-composer .sc-hint {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 9px 0 0;
+}
+.opc-studio-composer .sc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 17px;
+  font-size: 13px;
+  min-width: 0;
+}
+.opc-studio-composer .sc-field textarea {
+  resize: vertical;
+}
+.opc-studio-composer .sc-settings-foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 16px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.opc-studio-composer .sc-settings-foot > span {
+  margin-right: auto;
+}
+.opc-studio-composer .sc-settings-foot button:last-child {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.opc-studio-composer .sc-settings-foot svg {
+  width: 14px;
+  height: 14px;
+}
+.opc-studio-composer .sc-advanced {
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 17px;
+}
+.opc-studio-composer fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.opc-studio-composer legend {
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.opc-studio-composer .sc-agent-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px 18px;
+}
+.opc-studio-composer .sc-agent-list label {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.opc-studio-composer input[type="checkbox"] {
+  flex-shrink: 0;
+  margin-top: 3px;
+  accent-color: var(--primary);
+}
+.opc-studio-composer .sc-budget {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.opc-studio-composer .sc-budget .sc-hint {
+  margin: 0;
+}
+.opc-studio-composer .sc-error {
+  margin: 12px 5px 0;
+  color: var(--foreground);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.opc-studio-composer .sc-error ul {
+  padding-left: 18px;
+  margin: 4px 0;
+}
+@media (max-width: 600px) {
+  .opc-studio-composer .sc-frame {
+    flex-wrap: wrap;
+    gap: 6px;
+    border-radius: 25px;
+    padding: 10px 11px;
+  }
+  .opc-studio-composer .sc-editor {
+    font-size: 16px;
+  }
+  .opc-studio-composer .sc-actions {
+    gap: 4px;
+  }
+  .opc-studio-composer .sc-think {
+    gap: 4px;
+    padding: 0 4px;
+  }
+  .opc-studio-composer .sc-think svg:first-child {
+    display: none;
+  }
+  .opc-studio-composer .sc-settings {
+    padding: 18px 16px;
+  }
+  .opc-studio-composer .sc-agent-list {
+    grid-template-columns: 1fr;
+  }
+  .opc-studio-composer .sc-budget {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .opc-studio-composer .sc-field :is(input, textarea, select),
+  .opc-studio-composer select {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opc-studio-composer .sc-send {
+    transition: none;
+    transform: none !important;
+  }
+}

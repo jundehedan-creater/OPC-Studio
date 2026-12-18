@@ -1,0 +1,28 @@
+{
+  "name": "opc-trae-dispatch",
+  "displayName": "OPC Workbench Dispatch",
+  "description": "Dispatch explicit local workbench requests to a pinned TRAE Agent integration. No idle Agent messages.",
+  "version": "0.1.2",
+  "publisher": "opc-workbench",
+  "license": "MIT",
+  "engines": {"vscode": "^1.107.0"},
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "extensionKind": ["ui"],
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {"untrustedWorkspaces": {"supported": false}, "virtualWorkspaces": false},
+  "scripts": {"test": "node test/core.test.js", "package": "node scripts/package.js"},
+  "contributes": {
+    "commands": [
+      {"command": "opcWorkbenchDispatch.status", "title": "OPC 工作台：查看派发连接状态"},
+      {"command": "opcWorkbenchDispatch.reconnect", "title": "OPC 工作台：重新连接派发服务"}
+    ],
+    "configuration": {
+      "title": "OPC Workbench Dispatch",
+      "properties": {
+        "opcWorkbenchDispatch.enabled": {"type": "boolean", "default": false, "scope": "resource", "description": "Enable only in this trusted OPC workbench folder. Does not change TRAE permissions."},
+        "opcWorkbenchDispatch.projectRoot": {"type": "string", "default": "", "scope": "resource", "description": "Exact absolute OPC workbench root. The currently opened folder must match."}
+      }
+    }
+  }
+}

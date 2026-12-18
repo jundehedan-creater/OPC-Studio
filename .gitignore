@@ -1,0 +1,11 @@
+.vscode/
+.netlify/
+work/
+outputs/
+**/__pycache__/
+*.pyc
+**/node_modules/
+.env*
+*.log
+*.db
+*.sqlite*

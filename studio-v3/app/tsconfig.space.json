@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/vite-env.d.ts",
+    "src/opc-studio/main.tsx",
+    "src/opc-studio/showcase.tsx",
+    "src/opc-studio/phone.tsx"
+  ],
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "noEmit": true,
+    "resolveJsonModule": true
+  }
+}

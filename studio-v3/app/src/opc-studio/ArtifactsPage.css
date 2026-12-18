@@ -1,0 +1,367 @@
+/* Approved OPC identity follows the root theme in both light and dark. */
+.opc-artifacts {
+  min-width: 0;
+  padding: 2.5rem 2.5rem 4rem;
+  background: var(--background);
+  color: var(--foreground);
+}
+.opc-artifacts * {
+  box-sizing: border-box;
+}
+.opc-artifacts h2,
+.opc-artifacts h3,
+.opc-artifacts p {
+  margin: 0;
+}
+.opc-artifacts h2 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.opc-artifacts h3 {
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.opc-artifacts .oa-intro {
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.opc-artifacts button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.opc-artifacts button:focus-visible,
+.opc-artifacts summary:focus-visible,
+.opc-artifacts textarea:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+.opc-artifacts button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.opc-artifacts button:hover:not(:disabled) {
+  background: var(--card);
+}
+.opc-artifacts svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+.opc-artifacts .oa-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0 2rem;
+}
+.opc-artifacts .oa-filters button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.opc-artifacts .oa-filters button[aria-pressed="true"] {
+  color: var(--foreground);
+  background: var(--secondary);
+}
+.opc-artifacts .oa-filters > span {
+  margin-left: auto;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.opc-artifacts .oa-layout {
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 2.5rem;
+}
+.opc-artifacts .oa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  align-self: start;
+  min-width: 0;
+}
+.opc-artifacts .oa-list button {
+  display: flex;
+  gap: 0.75rem;
+  text-align: left;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  min-width: 0;
+}
+.opc-artifacts .oa-list button[aria-pressed="true"] {
+  background: var(--secondary);
+}
+.opc-artifacts .oa-list button > svg {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+}
+.opc-artifacts .oa-list button > span {
+  min-width: 0;
+}
+.opc-artifacts .oa-list strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.opc-artifacts .oa-list small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  margin-top: 0.25rem;
+  overflow-wrap: anywhere;
+}
+.opc-artifacts .oa-body {
+  min-width: 0;
+}
+.opc-artifacts .oa-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.opc-artifacts .oa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.opc-artifacts .oa-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+}
+.opc-artifacts .oa-preview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12rem;
+  gap: 2rem;
+  min-height: 26rem;
+}
+/* A reading column limits prose length while the file and metadata rails use the remaining width. */
+.opc-artifacts .oa-reading {
+  min-width: 0;
+  max-width: 75ch;
+}
+.opc-artifacts .oa-caption {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.opc-artifacts .oa-reading h3 + .oa-caption {
+  margin-top: 0.75rem;
+}
+.opc-artifacts .oa-raw {
+  margin: 1.5rem 0 0;
+  padding: 1.5rem;
+  border-radius: 0.625rem;
+  background: var(--muted);
+  color: var(--foreground);
+  font:
+    0.75rem / 2 ui-monospace,
+    Consolas,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 2;
+}
+.opc-artifacts .oa-markdown {
+  background: transparent;
+  padding: 0;
+  font-size: 0.875rem;
+  line-height: 1.9;
+}
+.opc-artifacts .oa-meta {
+  min-width: 0;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.opc-artifacts details {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+.opc-artifacts summary {
+  color: var(--foreground);
+  cursor: pointer;
+  line-height: 1.8;
+}
+.opc-artifacts details p {
+  margin-top: 0.75rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.opc-artifacts details code {
+  display: block;
+  margin-top: 0.5rem;
+  font:
+    0.75rem / 1.8 ui-monospace,
+    Consolas,
+    monospace;
+  overflow-wrap: anywhere;
+}
+.opc-artifacts .oa-meta ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+}
+.opc-artifacts .oa-meta li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.opc-artifacts .oa-meta li > span:first-child {
+  color: var(--foreground);
+}
+.opc-artifacts .oa-reader-message {
+  margin-top: 2rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.opc-artifacts .oa-reader-message button,
+.opc-artifacts .oa-empty button {
+  padding: 0.5rem 0.75rem;
+  margin-top: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--secondary);
+  color: var(--foreground);
+}
+.opc-artifacts .oa-action-notice {
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  margin: -1rem 0 1.5rem;
+  line-height: 1.8;
+}
+.opc-artifacts .oa-feedback {
+  border-top: 1px solid var(--border);
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+}
+.opc-artifacts .oa-feedback-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+}
+.opc-artifacts textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+  min-height: 6rem;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  background: var(--card);
+  color: var(--foreground);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.opc-artifacts textarea::placeholder {
+  color: var(--muted-foreground);
+}
+.opc-artifacts .oa-save {
+  display: block;
+  margin: 0.75rem 0 0 auto;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.75rem;
+}
+.opc-artifacts .oa-save:hover:not(:disabled) {
+  background: color-mix(in oklab, var(--primary) 88%, var(--background));
+}
+.opc-artifacts .oa-status {
+  min-height: 1.25rem;
+  margin-top: 0.5rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.opc-artifacts .oa-empty {
+  padding: 5rem 1rem;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+.opc-artifacts .oa-empty > svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-bottom: 1rem;
+}
+.opc-artifacts .oa-empty h3 {
+  color: var(--foreground);
+  font-size: 1rem;
+}
+.opc-artifacts .oa-empty p {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+@media (max-width: 1180px) {
+  .opc-artifacts .oa-preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .opc-artifacts .oa-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+@media (max-width: 760px) {
+  .opc-artifacts {
+    padding: 2rem 1.25rem 3rem;
+  }
+  .opc-artifacts .oa-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .opc-artifacts .oa-list {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+  .opc-artifacts .oa-list button {
+    width: 12rem;
+    flex-shrink: 0;
+  }
+  .opc-artifacts .oa-meta {
+    display: block;
+  }
+  .opc-artifacts .oa-preview {
+    min-height: 0;
+  }
+  .opc-artifacts .oa-raw {
+    padding: 1rem;
+  }
+  .opc-artifacts .oa-markdown {
+    padding: 0;
+  }
+  .opc-artifacts .oa-toolbar {
+    margin-bottom: 1.5rem;
+  }
+}
+@media (pointer: coarse) {
+  .opc-artifacts button,
+  .opc-artifacts summary {
+    min-height: 2.75rem;
+  }
+}

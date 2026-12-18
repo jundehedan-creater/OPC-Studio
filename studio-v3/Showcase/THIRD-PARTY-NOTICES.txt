@@ -1,0 +1,18 @@
+Agent marks: see licenses/agent-marks-LICENSE.txt.
+OPC Studio reuses the OpenBot MIT application template. See LICENSE.txt.
+Figtree font uses SIL OFL 1.1; see licenses/Figtree-OFL.txt.
+PromptArea MIT notice: licenses/PromptArea-MIT.txt (upstream https://github.com/just-marketing/prompt-area/blob/main/LICENSE, checked 2026-12-05).
+@hugeicons/core-free-icons@4.4.0: MIT
+  licenses/@hugeicons_core-free-icons@4.4.0-LICENSE.md
+@hugeicons/react@1.1.10: MIT
+  licenses/@hugeicons_react@1.1.10-LICENSE.md
+clsx@2.1.1: MIT
+  licenses/clsx@2.1.1-license
+react-dom@19.2.8: MIT
+  licenses/react-dom@19.2.8-LICENSE
+react@19.2.8: MIT
+  licenses/react@19.2.8-LICENSE
+scheduler@0.27.0: MIT
+  licenses/scheduler@0.27.0-LICENSE
+tailwind-merge@3.6.0: MIT
+  licenses/tailwind-merge@3.6.0-LICENSE.md

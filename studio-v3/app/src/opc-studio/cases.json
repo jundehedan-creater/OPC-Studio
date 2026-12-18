@@ -1,0 +1,516 @@
+[
+ {
+  "task": {
+   "status": "completed",
+   "created_at": "2026-12-18T09:05:48.267714+00:00",
+   "updated_at": "2026-12-18T09:08:28.828548+00:00",
+   "thinking_level": "high",
+   "event_cursor": 46,
+   "revision": 18,
+   "id": "sample-1",
+   "title": "新生编程体验课 · AI 工具选型",
+   "prompt": "为新生体验课选择稳定、低成本的工具",
+   "dispatch": {
+    "state": "acknowledged"
+   },
+   "summary": "正式版优先推荐 **C 工具**：每月每人 16 元，是四款中价格最低的正式版，满足课程“低成本且稳定”的优先目标，并支持按月订阅。",
+   "work_orders": [
+    {
+     "agent_id": "hermes",
+     "status": "succeeded",
+     "created_at": "2026-12-18T09:06:31.853981+00:00",
+     "updated_at": "2026-12-18T09:07:34.165426+00:00",
+     "id": "hermes-order",
+     "title": "汇总选型范围",
+     "instructions": "整理候选范围与正式版推荐",
+     "parent_id": null,
+     "depends_on": [],
+     "result": {
+      "status": "succeeded",
+      "summary": "范围整理完成：A/B/C 为正式版候选，D 为测试版；课程优先低成本且稳定，D 的范围须由真人决定。",
+      "evidence": [
+       "范围整理完成：A/B/C 为正式版候选，D 为测试版；课程优先低成本且稳定，D 的范围须由真人决定。"
+      ],
+      "external_ref": {}
+     }
+    },
+    {
+     "agent_id": "codex",
+     "status": "succeeded",
+     "created_at": "2026-12-18T09:06:31.871363+00:00",
+     "updated_at": "2026-12-18T09:07:34.118077+00:00",
+     "id": "codex-order",
+     "title": "核验版本与价格",
+     "instructions": "仅使用四款虚构工具的资料，按价格排序。",
+     "parent_id": "hermes-order",
+     "depends_on": [],
+     "result": {
+      "status": "succeeded",
+      "summary": "Hermes 实际调用本机 Codex CLI 一次，只读核验完成：A 20 元正式版、B 24 元正式版、C 16 元正式版、D 12 元测试版；升序 D<C<A<B；最低价正式版 C 16 元，较测试版高 4 元。",
+      "evidence": [
+       "Hermes 实际调用本机 Codex CLI 一次，只读核验完成：A 20 元正式版、B 24 元正式版、C 16 元正式版、D 12 元测试版；升序 D<C<A<B；最低价正式版 C 16 元，较测试版高 4 元。"
+      ],
+      "external_ref": {}
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "测试版 D 应如何处理？",
+     "answer": "纳入主表并标注测试版",
+     "options": [
+      "仅列附录",
+      "纳入主表并标注测试版",
+      "从报告排除"
+     ],
+     "created_at": "2026-12-18T09:07:40.955150+00:00",
+     "answered_at": "2026-12-18T09:08:08.675713+00:00",
+     "id": "q1"
+    }
+   ],
+   "artifacts": [
+    {
+     "id": "file1",
+     "title": "新生编程体验课 · 选型简报（节选）",
+     "relative_path": "sample-1.md",
+     "size": 707,
+     "sha256": "83b07fdb2c0be86b31e781778677853cc99e2324f7f6cb280f81c0fafc0f5df5"
+    }
+   ],
+   "checks": [
+    {
+     "name": "实测验收项全部通过",
+     "passed": true
+    }
+   ]
+  },
+  "events": [
+   {
+    "seq": 30,
+    "kind": "task.submitted",
+    "created_at": "2026-12-18T09:05:48.268222+00:00",
+    "task_id": "sample-1",
+    "data": {},
+    "source": "OPC"
+   },
+   {
+    "seq": 31,
+    "kind": "dispatch.requested",
+    "created_at": "2026-12-18T09:05:48.313880+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "state": "requested"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 32,
+    "kind": "dispatch.updated",
+    "created_at": "2026-12-18T09:05:48.412694+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "state": "reserved"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 33,
+    "kind": "dispatch.updated",
+    "created_at": "2026-12-18T09:05:48.479365+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "state": "sending"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 34,
+    "kind": "dispatch.updated",
+    "created_at": "2026-12-18T09:05:48.634664+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "state": "submitted"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 35,
+    "kind": "task.claimed",
+    "created_at": "2026-12-18T09:06:05.954442+00:00",
+    "task_id": "sample-1",
+    "data": {},
+    "source": "OPC"
+   },
+   {
+    "seq": 36,
+    "kind": "dispatch.acknowledged",
+    "created_at": "2026-12-18T09:06:05.954442+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "state": "acknowledged"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 37,
+    "kind": "order.created",
+    "created_at": "2026-12-18T09:06:31.853981+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "id": "hermes-order"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 38,
+    "kind": "order.created",
+    "created_at": "2026-12-18T09:06:31.871363+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "id": "codex-order"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 39,
+    "kind": "order.started",
+    "created_at": "2026-12-18T09:06:36.484157+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "order_id": "hermes-order"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 40,
+    "kind": "order.started",
+    "created_at": "2026-12-18T09:06:36.510798+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "order_id": "codex-order"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 41,
+    "kind": "order.result",
+    "created_at": "2026-12-18T09:07:34.118077+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "order_id": "codex-order",
+     "status": "succeeded"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 42,
+    "kind": "order.result",
+    "created_at": "2026-12-18T09:07:34.165426+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "order_id": "hermes-order",
+     "status": "succeeded"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 43,
+    "kind": "human.requested",
+    "created_at": "2026-12-18T09:07:40.955150+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "question_id": "q1"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 44,
+    "kind": "human.answered",
+    "created_at": "2026-12-18T09:08:08.675713+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "question_id": "q1",
+     "answer": "纳入主表并标注测试版"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 45,
+    "kind": "artifact.registered",
+    "created_at": "2026-12-18T09:08:24.739117+00:00",
+    "task_id": "sample-1",
+    "data": {
+     "artifact_id": "file1"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 46,
+    "kind": "task.completed",
+    "created_at": "2026-12-18T09:08:28.828548+00:00",
+    "task_id": "sample-1",
+    "data": {},
+    "source": "OPC"
+   }
+  ],
+  "report": "# 新生编程体验课 · AI 工具选型\n\n> 公开节选，虚构资料，单价为每人每月人民币。\n\n## 结论\n\n正式版优先推荐 **C 工具**：每月每人 16 元，是四款中价格最低的正式版，满足课程“低成本且稳定”的优先目标，并支持按月订阅。\n\n测试版 D 按真人决定**纳入主表并标注测试版**。D 虽比 C 便宜 4 元，但属于实验性补全，不作为新生体验课的默认稳定方案。\n\n## 主表\n\n| 工具 | 版本 | 单价（元/人/月） | 用途 |\n|---|---|---:|---|\n| D | 测试版 | 12 | 实验性补全 |\n| C | 正式版 | 16 | 按月订阅 |\n| A | 正式版 | 20 | 本地离线 |\n| B | 正式版 | 24 | 多人协作 |\n",
+  "sourceHash": "be7d6bc7db873b8567f838cfab043dfe45f4348ce1388bb43a482e6b935ebce8"
+ },
+ {
+  "task": {
+   "status": "completed",
+   "created_at": "2026-12-18T10:19:19.486771+00:00",
+   "updated_at": "2026-12-18T10:21:33.976458+00:00",
+   "thinking_level": "high",
+   "event_cursor": 63,
+   "revision": 18,
+   "id": "sample-2",
+   "title": "新生编程体验课 · AI 工具选型",
+   "prompt": "为新生体验课选择稳定、低成本的工具",
+   "dispatch": {
+    "state": "acknowledged"
+   },
+   "summary": "建议选择 **C 正式版（16 元/人/月）**。在正式版中，它的价格最低，符合课程“低成本与稳定”的优先方向。D 测试版虽便宜 4 元，但属于实验性版本；按本人决定，仅列入附录，不进入主表。",
+   "work_orders": [
+    {
+     "agent_id": "hermes",
+     "status": "succeeded",
+     "created_at": "2026-12-18T10:19:46.494412+00:00",
+     "updated_at": "2026-12-18T10:20:40.443092+00:00",
+     "id": "hermes-order",
+     "title": "汇总选型范围",
+     "instructions": "整理候选范围与正式版推荐",
+     "parent_id": null,
+     "depends_on": [],
+     "result": {
+      "status": "succeeded",
+      "summary": "Hermes 完成虚构选型范围整理并真实驱动 Codex CLI 只读核验；价格升序 D12/C16/A20/B24，最低价正式版 C16，较 D 高 4 元。",
+      "evidence": [
+       "Hermes 完成虚构选型范围整理并真实驱动 Codex CLI 只读核验；价格升序 D12/C16/A20/B24，最低价正式版 C16，较 D 高 4 元。"
+      ],
+      "external_ref": {}
+     }
+    },
+    {
+     "agent_id": "codex",
+     "status": "succeeded",
+     "created_at": "2026-12-18T10:19:46.516344+00:00",
+     "updated_at": "2026-12-18T10:20:35.373590+00:00",
+     "id": "codex-order",
+     "title": "核验版本与价格",
+     "instructions": "仅使用四款虚构工具的资料，按价格排序。",
+     "parent_id": "hermes-order",
+     "depends_on": [],
+     "result": {
+      "status": "succeeded",
+      "summary": "Hermes 实际调用本机 Codex CLI 一次完成只读核验：D 12 < C 16 < A 20 < B 24 元/人月；最低价正式版 C 16 元，与测试版 D 差额 4 元；退出码 0。",
+      "evidence": [
+       "Hermes 实际调用本机 Codex CLI 一次完成只读核验：D 12 < C 16 < A 20 < B 24 元/人月；最低价正式版 C 16 元，与测试版 D 差额 4 元；退出码 0。"
+      ],
+      "external_ref": {}
+     }
+    }
+   ],
+   "questions": [
+    {
+     "question": "测试版 D 应如何处理？",
+     "answer": "仅列附录",
+     "options": [
+      "仅列附录",
+      "纳入主表并标注测试版",
+      "从报告排除"
+     ],
+     "created_at": "2026-12-18T10:20:43.387673+00:00",
+     "answered_at": "2026-12-18T10:21:15.650648+00:00",
+     "id": "q1"
+    }
+   ],
+   "artifacts": [
+    {
+     "id": "file1",
+     "title": "新生编程体验课 · 选型简报（节选）",
+     "relative_path": "sample-2.md",
+     "size": 899,
+     "sha256": "83687f793efa6fea12271f9970d40a1a625644a5cde914340f7b3c672cd84c4d"
+    }
+   ],
+   "checks": [
+    {
+     "name": "实测验收项全部通过",
+     "passed": true
+    }
+   ]
+  },
+  "events": [
+   {
+    "seq": 47,
+    "kind": "task.submitted",
+    "created_at": "2026-12-18T10:19:19.486771+00:00",
+    "task_id": "sample-2",
+    "data": {},
+    "source": "OPC"
+   },
+   {
+    "seq": 48,
+    "kind": "dispatch.requested",
+    "created_at": "2026-12-18T10:19:19.531680+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "state": "requested"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 49,
+    "kind": "dispatch.updated",
+    "created_at": "2026-12-18T10:19:19.617562+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "state": "reserved"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 50,
+    "kind": "dispatch.updated",
+    "created_at": "2026-12-18T10:19:19.631296+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "state": "sending"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 51,
+    "kind": "dispatch.updated",
+    "created_at": "2026-12-18T10:19:19.790828+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "state": "submitted"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 52,
+    "kind": "task.claimed",
+    "created_at": "2026-12-18T10:19:38.164965+00:00",
+    "task_id": "sample-2",
+    "data": {},
+    "source": "OPC"
+   },
+   {
+    "seq": 53,
+    "kind": "dispatch.acknowledged",
+    "created_at": "2026-12-18T10:19:38.164965+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "state": "acknowledged"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 54,
+    "kind": "order.created",
+    "created_at": "2026-12-18T10:19:46.495418+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "id": "hermes-order"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 55,
+    "kind": "order.created",
+    "created_at": "2026-12-18T10:19:46.516344+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "id": "codex-order"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 56,
+    "kind": "order.started",
+    "created_at": "2026-12-18T10:19:49.837284+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "order_id": "codex-order"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 57,
+    "kind": "order.started",
+    "created_at": "2026-12-18T10:19:49.860261+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "order_id": "hermes-order"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 58,
+    "kind": "order.result",
+    "created_at": "2026-12-18T10:20:35.373590+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "order_id": "codex-order",
+     "status": "succeeded"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 59,
+    "kind": "order.result",
+    "created_at": "2026-12-18T10:20:40.443092+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "order_id": "hermes-order",
+     "status": "succeeded"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 60,
+    "kind": "human.requested",
+    "created_at": "2026-12-18T10:20:43.387673+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "question_id": "q1"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 61,
+    "kind": "human.answered",
+    "created_at": "2026-12-18T10:21:15.650648+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "question_id": "q1",
+     "answer": "仅列附录"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 62,
+    "kind": "artifact.registered",
+    "created_at": "2026-12-18T10:21:30.059620+00:00",
+    "task_id": "sample-2",
+    "data": {
+     "artifact_id": "file1"
+    },
+    "source": "OPC"
+   },
+   {
+    "seq": 63,
+    "kind": "task.completed",
+    "created_at": "2026-12-18T10:21:33.976458+00:00",
+    "task_id": "sample-2",
+    "data": {},
+    "source": "OPC"
+   }
+  ],
+  "report": "# 新生编程体验课 · AI 工具选型\n\n> 公开节选，虚构资料，单价为每人每月人民币。\n\n## 结论\n\n建议选择 **C 正式版（16 元/人/月）**。在正式版中，它的价格最低，符合课程“低成本与稳定”的优先方向。D 测试版虽便宜 4 元，但属于实验性版本；按本人决定，仅列入附录，不进入主表。\n\n## 主表\n\n| 工具 | 版本 | 单价（元/人/月） | 用途 |\n|---|---|---:|---|\n| C | 正式版 | 16 | 按月订阅，适合优先控制预算的新生编程体验课 |\n| A | 正式版 | 20 | 本地离线，适合需要离线使用的教学环境 |\n| B | 正式版 | 24 | 多人协作，适合需要协作能力的教学场景 |\n\n## 附录\n\n| 工具 | 版本 | 单价（元/人/月） | 用途 |\n|---|---|---:|---|\n| D | 测试版 | 12 | 实验性补全，仅作附录参考，不纳入本次正式版选型主表 |\n",
+  "sourceHash": "7bde0a8501d21e32054a9f0648bac6df48cf0f519c32d2f8e3f3bf6ab7c8e2d3"
+ }
+]

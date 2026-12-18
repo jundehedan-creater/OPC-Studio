@@ -1,0 +1,604 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/figtree";
+@import "../theme.css";
+@source "../components/ui";
+@source "../components/layout/page-parts.tsx";
+@source "../components/channels/opc-thinking-composer.tsx";
+@source ".";
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: "Figtree Variable", system-ui, sans-serif;
+}
+
+/* OPC's approved monochrome workspace. Overrides stay in this isolated entry. */
+.opc-studio {
+  --background: #fff;
+  --foreground: #171717;
+  --card: #f4f4f4;
+  --card-foreground: #171717;
+  --popover: #fff;
+  --popover-foreground: #171717;
+  --primary: #171717;
+  --primary-foreground: #fff;
+  --secondary: #efefef;
+  --secondary-foreground: #171717;
+  --muted: #f4f4f4;
+  --muted-foreground: #606060;
+  --accent: #e8e8e8;
+  --accent-foreground: #171717;
+  --destructive: #333;
+  --border: #dedede;
+  --input: #b5b5b5;
+  --ring: #777;
+  color: var(--foreground);
+  background: var(--background);
+  height: 100%;
+  min-height: 100dvh;
+  display: flex;
+  font-family: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  color-scheme: light;
+}
+.dark .opc-studio {
+  --background: #000;
+  --foreground: #ededed;
+  --card: #1b1b1b;
+  --card-foreground: #ededed;
+  --popover: #202020;
+  --popover-foreground: #ededed;
+  --primary: #f5f5f5;
+  --primary-foreground: #111;
+  --secondary: #262626;
+  --secondary-foreground: #ededed;
+  --muted: #161616;
+  --muted-foreground: #a6a6a6;
+  --accent: #303030;
+  --accent-foreground: #f5f5f5;
+  --destructive: #e1e1e1;
+  --border: #2b2b2b;
+  --input: #606060;
+  --ring: #b5b5b5;
+  color-scheme: dark;
+}
+.opc-studio * {
+  box-sizing: border-box;
+}
+.opc-studio button,
+.opc-studio input,
+.opc-studio textarea,
+.opc-studio select {
+  font: inherit;
+}
+.opc-studio button {
+  cursor: pointer;
+}
+.opc-studio button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+.opc-studio button,
+.opc-studio a,
+.opc-studio summary {
+  -webkit-tap-highlight-color: transparent;
+}
+.opc-studio :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+.opc-studio h1,
+.opc-studio h2,
+.opc-studio h3 {
+  text-wrap: balance;
+}
+.opc-studio p {
+  overflow-wrap: anywhere;
+}
+.opc-studio .opc-icon-button {
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+.opc-studio .opc-icon-button:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+.opc-studio .opc-icon-button svg {
+  width: 21px;
+  height: 21px;
+}
+.opc-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 8px 16px;
+  border-right: 1px solid var(--muted);
+  background: var(--background);
+}
+.opc-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 8px 24px;
+  min-height: 40px;
+}
+.opc-sidebar-brand > span {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.7px;
+  margin-right: auto;
+  white-space: nowrap;
+}
+.opc-sidebar-brand .opc-icon-button {
+  width: 30px;
+}
+.opc-primary-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.opc-primary-nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  width: 100%;
+  padding: 9px 12px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 10px;
+  color: var(--foreground);
+  font-size: 15px;
+}
+.opc-primary-nav button:hover,
+.opc-primary-nav button[aria-current="page"] {
+  background: var(--card);
+}
+.opc-primary-nav svg {
+  width: 21px;
+  height: 21px;
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+.opc-nav-caption {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  padding: 0 12px 12px;
+}
+.opc-recent {
+  margin-top: 32px;
+  overflow-y: auto;
+  min-height: 80px;
+  flex: 1;
+}
+.opc-recent > button {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border: none;
+  border-radius: 8px;
+  width: 100%;
+  padding: 9px 12px;
+  text-align: left;
+  color: var(--foreground);
+  background: transparent;
+}
+.opc-recent > button > span {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.opc-recent > button small {
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.opc-recent > button:hover,
+.opc-recent > button[aria-pressed="true"] {
+  background: var(--muted);
+}
+.opc-nav-empty {
+  color: var(--muted-foreground);
+  font-size: 12px;
+  padding: 0 12px;
+}
+.opc-workspace {
+  padding: 24px 0;
+}
+.opc-workspace > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 12px;
+  color: var(--muted-foreground);
+}
+.opc-workspace svg {
+  width: 20px;
+  height: 20px;
+}
+.opc-sidebar-footer {
+  margin-top: auto;
+  padding: 0 8px;
+}
+.opc-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 14px;
+}
+.opc-avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: var(--secondary);
+  border-radius: 50%;
+  font-size: 10px;
+}
+.opc-profile small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+.opc-connection {
+  font-size: 11px;
+  color: var(--muted-foreground);
+  margin: 0 0 10px;
+}
+.opc-footer-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.opc-footer-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 0;
+  color: var(--muted-foreground);
+  border: none;
+  background: none;
+  font-size: 11px;
+}
+.opc-footer-actions button:hover {
+  color: var(--foreground);
+}
+.opc-footer-actions svg {
+  width: 14px;
+  height: 14px;
+}
+.opc-main {
+  flex: 1;
+  min-width: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  background: var(--background);
+}
+.opc-topbar {
+  min-height: 64px;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.opc-public-label { margin-left: auto; font-size: 12px; color: var(--muted-foreground); }
+.opc-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted-foreground);
+  font-size: 12px;
+}
+.opc-breadcrumb button {
+  color: var(--muted-foreground);
+  background: none;
+  border: none;
+  padding: 0;
+}
+.opc-breadcrumb button:hover {
+  color: var(--foreground);
+}
+.opc-studio .opc-expand-sidebar,
+.opc-studio .opc-mobile-toggle,
+.opc-mobile-backdrop {
+  display: none;
+}
+.opc-studio.sidebar-collapsed .opc-sidebar {
+  display: none;
+}
+.opc-studio.sidebar-collapsed .opc-expand-sidebar {
+  display: inline-flex;
+}
+.opc-home {
+  min-height: calc(100dvh - 64px);
+  display: flex;
+  flex-direction: column;
+  padding: 0 32px 100px;
+}
+.opc-home-center {
+  width: min(100%, 760px);
+  margin: auto;
+  padding-top: min(12dvh, 100px);
+}
+.opc-home h1 {
+  font-size: 26px;
+  font-weight: 500;
+  text-align: center;
+  letter-spacing: -0.8px;
+  margin: 0 0 40px;
+}
+.opc-page,
+.opc-main > .opc-execution-page {
+  max-width: 1240px;
+  padding: 32px 48px 80px;
+  margin: 0 auto;
+}
+.opc-page h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  letter-spacing: -0.7px;
+  font-weight: 500;
+}
+.opc-description {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  margin-bottom: 32px;
+}
+.opc-empty-state {
+  min-height: 55dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 18px;
+  text-align: center;
+  padding: 40px 24px;
+}
+.opc-empty-state h1 {
+  font-size: 24px;
+  font-weight: 500;
+  margin: 0;
+}
+.opc-empty-state p {
+  color: var(--muted-foreground);
+  font-size: 13px;
+  max-width: 40ch;
+}
+.opc-global-error {
+  margin: 4px 32px 12px;
+  padding: 14px 18px;
+  background: var(--card);
+  border: 1px solid var(--input);
+  border-radius: 12px;
+  font-size: 13px;
+}
+.opc-search {
+  display: block;
+  margin: -12px 8px 16px;
+}
+.opc-search input {
+  width: 100%;
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px;
+  font-size: 13px;
+}
+.opc-studio input::placeholder,
+.opc-studio textarea::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+.opc-record-search {
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--card);
+  border-radius: 12px;
+  margin: 32px 0;
+}
+.opc-record-search svg {
+  width: 18px;
+  color: var(--muted-foreground);
+}
+.opc-record-search input {
+  background: transparent;
+  border: none;
+  width: 100%;
+  min-width: 0;
+  color: var(--foreground);
+}
+.opc-record-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  color: var(--foreground);
+  text-align: left;
+  width: 100%;
+}
+.opc-record-row:hover {
+  background: var(--muted);
+}
+.opc-record-row > span:first-child {
+  min-width: 0;
+}
+.opc-record-row strong {
+  display: block;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.opc-record-row small {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 12px;
+  margin-top: 5px;
+}
+.opc-record-row > span:last-child {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+.opc-agent-list article {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--border);
+}
+.opc-agent-list h2 {
+  font-size: 16px;
+  font-weight: 500;
+  margin: 0 0 6px;
+}
+.opc-agent-list p,
+.opc-agent-list dt {
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.opc-agent-list dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin: 0;
+  max-width: 55%;
+}
+.opc-agent-list dd {
+  font-size: 12px;
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+}
+.opc-bridge-details {
+  margin: 28px 0;
+  font-size: 13px;
+}
+.opc-bridge-details summary {
+  cursor: pointer;
+}
+@media (max-width: 1100px) {
+  .opc-sidebar {
+    width: 240px;
+  }
+  .opc-sidebar-brand > span {
+    font-size: 19px;
+  }
+  .opc-page,
+  .opc-main > .opc-execution-page {
+    padding: 24px 28px 64px;
+  }
+}
+@media (max-width: 760px) {
+  .opc-sidebar {
+    display: none;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: min(290px, 85vw);
+    z-index: 30;
+  }
+  .opc-studio.sidebar-open .opc-sidebar {
+    display: flex;
+  }
+  .opc-studio .opc-mobile-toggle,
+  .opc-studio .opc-expand-sidebar {
+    display: inline-flex;
+  }
+  .opc-studio .opc-desktop-toggle {
+    display: none;
+  }
+  .opc-studio .opc-mobile-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    border: none;
+    background: #0009;
+    z-index: 20;
+  }
+  .opc-topbar {
+    padding: 12px 18px;
+    min-height: 58px;
+  }
+  .opc-home {
+    padding: 0 18px 96px;
+    min-height: calc(100dvh - 58px);
+  }
+  .opc-home h1 {
+    font-size: 24px;
+    margin-bottom: 30px;
+  }
+  .opc-home-center {
+    padding-top: 0;
+  }
+  .opc-page,
+  .opc-main > .opc-execution-page {
+    padding: 24px 22px 64px;
+  }
+  .opc-page h1 {
+    font-size: 24px;
+  }
+  .opc-global-error {
+    margin: 4px 18px 12px;
+  }
+  .opc-record-row {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .opc-agent-list article {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .opc-agent-list dl {
+    max-width: 100%;
+  }
+}
+@media (pointer: coarse) {
+  .opc-studio .opc-icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .opc-studio input,
+  .opc-studio textarea,
+  .opc-studio select {
+    font-size: 16px;
+  }
+  .opc-footer-actions button {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .opc-studio *,
+  .opc-studio *::before,
+  .opc-studio *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opc-workbench"
+version = "3.0.0"
+description = "Local task and event backend for a TRAE-led OPC studio"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp==2.3.0"]
+agui = ["ag-ui-protocol==1.0.0"]
+
+[tool.setuptools.packages.find]
+include = ["opc_workbench*"]
+
