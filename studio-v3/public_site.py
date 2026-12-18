@@ -28,7 +28,7 @@ def build(output, film=None):
                 data=data.replace("<head>", '<head><meta name="opc-film" content="available">',1)
             archive.writestr(name,data)
         for file in sorted((SITE/"licenses").glob("*")):
-            if file.is_file() and ("license" in file.name.lower() or "ofl" in file.name.lower()):
+            if file.is_file() and ("license" in file.name.lower() or "ofl" in file.name.lower() or file.name.endswith("-MIT.txt")):
                 archive.write(file,file.relative_to(SITE).as_posix())
         if film:
             archive.writestr("film.html",FILM_PAGE)
