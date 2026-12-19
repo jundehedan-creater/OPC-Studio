@@ -1,3 +1,4 @@
+shadcn styles: licenses/shadcn-MIT.txt
 Agent marks: see licenses/agent-marks-LICENSE.txt.
 OPC Studio reuses the OpenBot MIT application template. See LICENSE.txt.
 Figtree font uses SIL OFL 1.1; see licenses/Figtree-OFL.txt.
@@ -6,8 +7,8 @@ PromptArea MIT notice: licenses/PromptArea-MIT.txt (upstream https://github.com/
   licenses/@base-ui_react@1.7.0-LICENSE
 @base-ui/utils@0.3.2: MIT
   licenses/@base-ui_utils@0.3.2-LICENSE
-@floating-ui/utils@0.2.12: MIT
-  licenses/@floating-ui_utils@0.2.12-LICENSE
+@floating-ui/utils@0.2.13: MIT
+  licenses/@floating-ui_utils@0.2.13-LICENSE
 @hugeicons/core-free-icons@4.4.0: MIT
   licenses/@hugeicons_core-free-icons@4.4.0-LICENSE.md
 @hugeicons/react@1.1.10: MIT

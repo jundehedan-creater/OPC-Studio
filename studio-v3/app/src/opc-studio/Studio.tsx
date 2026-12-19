@@ -12,7 +12,7 @@ declare const __OPC_WORKSPACE__: string;
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ComposerDraft } from "@/components/channels/composer/draft";
-import type { OpcThinkingComposer } from "@/components/channels/opc-thinking-composer";
+
 import {
   IconFiles,
   IconFolder,
@@ -173,7 +173,7 @@ export function Studio({
   publicDemo = false,
 }: {
   api?: StudioApi;
-  ComposerComponent?: typeof OpcThinkingComposer;
+  ComposerComponent?: typeof StudioComposer;
   publicDemo?: boolean;
 }) {
   const api = useMemo(() => providedApi ?? createApi(), [providedApi]);

@@ -14,15 +14,14 @@ sys.path.insert(0,str(ROOT))
 from opc_workbench import gateway
 from adapters.worker import BINS,binary,STATE
 
-EXT=Path(os.getenv("OPC_BRIDGE_HOME",ROOT/"work/bridges"))
-PY=EXT/"work/hermes-bridge-venv/Scripts/python.exe"
-GROK=EXT/"outputs/grok-bot-bridge/grok_bridge.py"
-CONFIG=EXT/"work/grok-bridge-state/connection.json"
-SHA="04791c82338813e0cf759e7c77ae2fbcd3ab84a95e0055193c56e78bed1ab3b2"
+PY=Path(sys.executable)
+GROK=ROOT/"bridges/grok/grok_bridge.py"
+CONFIG=ROOT/"work/grok-bridge-state/connection.json"
+SHA="0422175e5ead0510724fd7ca2103635fa05078487871b41c2b1eb7f35f4b16ba"
 lock=Lock()
 
 def cloud_available():
-    return PY.is_file() and CONFIG.is_file() and GROK.is_file() and hashlib.sha256(GROK.read_bytes()).hexdigest()==SHA
+    return bool(os.getenv("OPC_GROK_TOKEN")) and PY.is_file() and CONFIG.is_file() and GROK.is_file() and hashlib.sha256(GROK.read_bytes()).hexdigest()==SHA
 
 class V30(gateway.GatewayHandler):
     def _get(self):
@@ -44,7 +43,7 @@ class V30(gateway.GatewayHandler):
                 try: results[key]=json.loads(last.read_text(encoding="utf8"))["status"]
                 except (OSError,ValueError,KeyError): pass
         return self._json(200,dict(results=results,installed={**{k:bool(binary(k)) for k in BINS},"codex":bool(shutil.which("codex"))},
-                    dispatch=ready,bridge=(EXT/"outputs/hermes-shared-session/hermes_bridge.py").is_file(),cloud=cloud_available()))
+                    dispatch=ready,bridge=(ROOT/"work/hermes-bridge-state/sessions.json").is_file(),cloud=cloud_available()))
     def _post(self):
         if self._path().path!="/local/v30/relay":
             return super()._post()

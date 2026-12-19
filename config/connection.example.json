@@ -1,0 +1,4 @@
+{
+  "agent_id":"<YOUR_BOT_ID>",
+  "webhook_url":"https://example.invalid/replace-with-routine-url"
+}

@@ -1,11 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import "../shadcn.css";
 @import "@fontsource-variable/figtree";
 @import "../theme.css";
 @source "../components/ui";
 @source "../components/layout/page-parts.tsx";
-@source "../components/channels/opc-thinking-composer.tsx";
+
 @source ".";
 html,
 body,

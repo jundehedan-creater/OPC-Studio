@@ -9,6 +9,26 @@
       "env": {
         "PYTHONUTF8": "1"
       }
+    },
+    "hermes_bridge": {
+      "command": "<YOUR_MCP_PYTHON>",
+      "args": [
+        "-B",
+        "<YOUR_PROJECT>/bridges/hermes/hermes_bridge.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1"
+      }
+    },
+    "grok_bridge": {
+      "command": "<YOUR_MCP_PYTHON>",
+      "args": [
+        "-B",
+        "<YOUR_PROJECT>/bridges/grok/grok_bridge.py"
+      ],
+      "env": {
+        "PYTHONUTF8": "1"
+      }
     }
   }
 }

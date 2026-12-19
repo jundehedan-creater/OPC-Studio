@@ -1,3 +1,4 @@
+shadcn styles: licenses/shadcn-MIT.txt
 Agent marks: see licenses/agent-marks-LICENSE.txt.
 OPC Studio reuses the OpenBot MIT application template. See LICENSE.txt.
 Figtree font uses SIL OFL 1.1; see licenses/Figtree-OFL.txt.

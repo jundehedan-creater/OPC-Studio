@@ -295,7 +295,7 @@ export function Relay({
       <p>
         {phone
           ? "此助手仅在浏览器组装信息。请复制至官方客户端手动收发，不依赖电脑代理。"
-          : "回执依赖本机 Grok Bot 客户端同步，收到交接单不等于工作完成。手动交接请在原会话核对。"}
+          : "请将 Bot 的 JSON 回执保存到 work/grok-bridge-state/inbox/交接编号.json 后查询。手动交接请在原会话核对。"}
       </p>
     </section>
   );

@@ -9,3 +9,9 @@ outputs/
 *.log
 *.db
 *.sqlite*
+*.vsix
+*.vsix.json
+**/connection.json
+**/sessions.json
+*.local.json
+*.zip

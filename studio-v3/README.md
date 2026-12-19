@@ -1,56 +1,73 @@
 # OPC / Studio 3.0
 
-[体验工作台](https://opc-research-studio-20261206.netlify.app/)　[观看发布短片](https://opc-research-studio-20261206.netlify.app/film.html)　[English](README_EN.md)
+**一个人，能否拥有一支完整的 AI 团队？**
 
-TRAE 统筹任务，Hermes 调度本机工具。团队画布说明谁向谁汇报，任务现场显示真实工作单，交付后能从报告回到用户作决定的时刻。
+OPC / Studio 是一款由 TRAE 统筹的多智能体协作工作台。用户设定方向，Hermes 组织本机工具执行，TRAE 核对交付物。决定由人作出，交付后能从报告回到当时的工作现场。
 
-## 从这一行开始
+[在线体验](https://opc-research-studio-20261206.netlify.app/)　[发布短片](https://opc-research-studio-20261206.netlify.app/film.html)　[下载 V3.0](https://github.com/jundehedan-creater/OPC-Studio/releases/tag/v3.0.0)　[English](README_EN.md)
 
-一所学校要为新生编程课选一款工具。正式版 C 每人每月 16 元，测试版 D 只要 12 元。测试版要进主表吗？
+## 先看一个真实决定
 
-在公开版点击「纳入主表」和「仅列附录」，观察 D 的位置。点击「你的决定」，回到 TRAE 向人提问的时刻。两次本机任务分别用时约 2 分 41 秒和 2 分 14 秒，每次保留 17 条事件。数据来自虚构的选型题，用户选择和执行记录来自真实工作单。
+新生课应该把便宜 4 元的测试版列入主表吗？在公开版切换「纳入主表」和「仅列附录」，再点击「你的决定」。同一组虚构的价格，两次真实任务，分别用时 2 分 41 秒和 2 分 14 秒。每次保留 17 条脱敏事件。按 1、2 切换案例，F 全屏，G 进入云端概念预演。
 
-## 三个入口
+## 选择使用方式
 
-- 本机工作台用 `studio-v3/Open-V3.0.cmd` 启动。新端口 8794、独立登录会话、独立前端存储。本机模式与旧版共用 8787 任务后端。点击「提交并派发」、人工确认、任务控制会修改真实任务。在公开站点，交互只影响当前浏览器。
-- 离线展示打开 `studio-v3/Showcase/index.html`。按 1、2 切换两单，F 切换全屏，G 打开云端预演。可点任意回报、决定或登记进入对应的历史时刻，也能试着搭建团队。此入口不会连接任务后端或派单。多人展示请仅分享 Showcase 文件夹，勿分享整个工作区。
-- 手机助手可单独用 `Showcase/phone.html`。需使用支持 JavaScript 的浏览器。输入目标和所需交付内容，复制到同账号 Grok Bot 对话中手动收发。电脑的 127.0.0.1 链接无法在手机直接打开。
+| 目的 | 从哪里开始 | 需要什么 |
+| --- | --- | --- |
+| 评审或分享 | 解压 Showcase 包，双击 index.html | 现代浏览器，无需账号 |
+| 本机工作台 | 解压 Developer 包，双击根目录 Start-OPC.cmd | Windows x64，Python 3.12，首次联网安装 Python 依赖 |
+| 从源码构建 | 在根目录执行下方指令 | 另需 Node.js 22.12+ 和 npm，发布构建使用 Node 24 |
+| 派发真实任务 | 先阅读 [Agent 接入手册](../docs/INTEGRATIONS.md) | 自备客户端、会话、权限及服务账号，可能产生费用 |
 
-## 体验路线
+请在用户可写的短路径解压。工作台默认仅监听 127.0.0.1，任务 API 使用 8787，独立界面使用 8794。首次使用请从启动器打开带一次性认证的页面。若此前有另一份工程占用这些端口，请先关闭旧实例或只使用离线体验。
 
-1. 从首页「组建团队」进入。将 Claude Code 拖到 Codex 球心，观察分工变化，按撤销。触屏也可用「汇报给」。切换研究、开发、创作、本地与云端四套预设。改名后保存一套新模板。模板保存在当前浏览器，也能导出 JSON。不要把密钥粘贴到任何配置框。
-2. 「用于新任务」只把分工和许可清单写到首页可编辑草稿。实际可参与的成员取决于后端登记、接口匹配和上级链。未接入的角色只留在模板中。不会替用户更改 CLI 权限。成员工具、并发和超时字段作为分工说明，全局预算由工作台执行。
-3. 「决策回溯」对比两份选型简报。资料虚构，分别来自两次真实本机任务。先看 4 款主表，再切到 3 款加附录。点击「你的决定」回到三维现场，点「回报」再选 Codex 可聚焦和查看工作记录。时间为工作单时间，后台 CLI 实际耗时与此有别。
-4. 回到首页选择「回看上次协作」，查看真实工作台的登记原件。三维动效解释真实事件次序，压缩等待。已登记结果按工作单回报显示。已经结束的任务不能再次答复。两份示例按文件摘要与答复绑定，其他文件无明确问题编号和答复时只作为同任务材料。
-5. 「任务接力」从已有任务带入摘要或另写新任务。云端发送有确认，可能消耗额度。没有任何自动上传。保存文字和手机转发可独立使用。桥接回执依赖官方桌面客户端缓存。独立交接号关联原任务，不会自动接管本机执行进程或写回原单。关机后继续执行、手机脱离电脑独立取得成果仍待实机验收。导演模式中的云端片段为预演。
-
-## 开发者
-
-Windows 本机预构建版需要 Python 3.12 及以上。先在项目根目录用 `py -3.12 -m venv work/agui-venv` 创建环境，再执行 `work/agui-venv/Scripts/python.exe -m pip install -r config/agui-validation-requirements.txt`。双击本机启动器。没有个人连接时使用离线版演示。开发包不含数据库、凭据、登录状态、真实客户资料、个人 MCP 配置或已安装的外部桥接。
-
-前端以 OpenBot 提交 cdd8c3869fed377fefb413fc7aa6cbb735e97579 为基底，原工程路径为 work/vendor/OpenBot。前端需要其 app/src、tsconfig.base.json 和已安装的工作区依赖，另需 Three.js 0.180.0 位于 work/film13/node_modules/three。开发包的 openbot-overlay 为本工作台所需的上游增补文件，将该目录内容放入工作副本对应位置后，运行 studio-v3/build.ps1。构建会在 work/studio-v30/app 组装 V3.0，生成 dist 和 Showcase。请在独立目录完成准备。
-
-TRAE 使用工作台 MCP 与直派扩展，依赖本机单独配置与受支持的客户端。扩展源见 extensions/trae-dispatch。高风险写操作仍由工作台鉴权。工作台本机网关只绑定回环地址。独立 Hermes 和 Grok 的既有桥接根目录可用环境变量 OPC_BRIDGE_HOME 指定，连接信息应由使用者单独管理。
-
-`app/src/opc-studio/teams.ts` 负责模板校验和分工。自定义成员注册只保存元数据，实际调用需注册可信适配器并配置后端。修改别名不会动态执行任意命令。Grok Build 仍为预留角色。
-
-### 本机执行与核验
-
-- TRAE 的 MCP 可在单独虚拟环境中安装项目的 mcp 可选依赖。将 config/trae-mcp.example.json 的两个占位路径替换为本机绝对路径。核对本机客户端与扩展版本后，在 extensions/trae-dispatch 运行 npm run package，按扩展说明配置项目。扩展仅处理显式派发。Hermes 需单独配置会话与本机权限。
-- 在「组建团队」选择「研究工作室」并点击「用于新任务」。新机器上的 Claude Code 和 OpenCode 默认关闭。先安装 CLI，配置本机账号，并确认服务商、数据范围和调用费用。本次两者分别完成过一次独立文本核验。两个公开案例的执行成员均为 Codex。
-- 两个文本适配器支持继承进程环境。如手工启动依赖本机 .cmd 或 .bat，可在不入库的 work/studio-v30/launchers.json 中将 claude_code、opencode 分别映射到受信任启动器的本机绝对路径。程序仅读取允许的字面量 set 变量。请勿提交启动器、认证信息或回执目录。
-- 从项目根目录运行以下指令时，程序会从标准输入读取用户授权的 UTF-8 文本并调用对应 CLI，可能产生费用。将 AGENT 替换为 claude_code 或 opencode，将 ORDER 替换成新的唯一编号。完成首次连通验证后，在没有在途工作的情况下重启任务服务以加载登记。
-
-~~~text
-work/agui-venv/Scripts/python.exe studio-v3/adapters/worker.py AGENT --task ORDER --enable-on-success
+~~~powershell
+# Windows PowerShell，在解压后的项目根目录运行
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Build -Mcp
+.\Start-OPC.cmd
 ~~~
 
-日常由 Hermes 按工作单运行适配器，无需添加启用选项。工作台按成员、工作单编号和原始摘要核对成功回执。相同编号和输入复用已有回执。投递不明时先人工核对。CLI 只用于授权文本分析，底层模型取决于各自的本机配置。
+也可以分别使用 -Build 重建前端、-Mcp 准备独立 MCP 环境、-Start 启动本机服务、-OpenBrowser 打开工作台。多版本 Python 环境可追加 -Python 指向 3.12 的 python.exe。首次安装服务依赖与 MCP 依赖分别写入 work/agui-venv 和 work/mcp-venv。日常使用无需重新构建。源码构建会更新 studio-v3/dist 和 studio-v3/Showcase，使用本仓库内的上游组件及 npm 锁文件。
 
-### 公开版构建
+启动器不会自动安装或登录第三方 Agent，也不会自动创建付费任务。未配置 TRAE 时可以先打开「决策回溯」或组建团队。公开站点与离线包不会操作本机任务库。
 
-直接打开 studio-v3/Showcase/index.html 即可离线回看。也可运行 python studio-v3/public_site.py site.zip 生成静态发布包。追加 --film 参数和自备的成片路径可启用短片入口。线上体验使用单独的网页视频副本。公开站点没有任务执行接口。
+## 系统架构
 
-### 依赖许可
+~~~mermaid
+flowchart TB
+    User["用户 · 目标与关键决定"] --> Studio["Studio · 团队 / 三维协作 / 回看"]
+    Studio <--> Gateway["本机网关 · 8794"]
+    Gateway <--> API["Python 任务服务 · 8787"]
+    API <--> Data[("SQLite / 事件 / 产物摘要")]
+    API -->|显式派发| Extension["TRAE 直派扩展"]
+    Extension --> TRAE
+    TRAE <-->|MCP 签收和验收| API
+    TRAE -->|会话桥接| Hermes
+    Hermes --> Codex
+    Hermes --> CLI["Claude Code / OpenCode 文本适配器"]
+    TRAE -->|用户授权| Grok["可选 Grok Bot Webhook"]
+    Gateway -->|单独确认交接| Grok
+~~~
 
-保留 OpenBot MIT 许可及 dist 和 Showcase 内的 THIRD-PARTY-NOTICES.txt、licenses 目录。第三方组件和标识各归权利人所有。原有依赖许可证的适用范围见对应文件。
+[任务流程、数据边界与扩展方式](../docs/ARCHITECTURE.md)　[配置 TRAE、Hermes、专业成员及 Grok Bot](../docs/INTEGRATIONS.md)
+
+## 工程地图
+
+| 目录 | 作用 |
+| --- | --- |
+| studio-v3/app | 可独立构建的 React、Three.js 前端、主题与依赖锁 |
+| studio-v3/dist、Showcase | 本机预构建界面、脱敏离线体验 |
+| opc_workbench | Python 服务、调度、SQLite 状态、AG-UI、MCP 和回执检查 |
+| extensions/trae-dispatch | 显式派发扩展及打包脚本 |
+| bridges、studio-v3/adapters | Hermes 与 Grok Bot 桥接、文本和交接适配器 |
+| config、scripts | 依赖、配置示例、后端启动与运行时检查 |
+
+## 当前边界
+
+选型实录包含 TRAE、Hermes、Codex 和真实人工答复。Claude Code、OpenCode 此前分别完成了独立文本核验。公开桥接支持用户提供的 HTTPS Webhook 和人工导入回执。手机助手用于整理和手动转交任务。关机后自动续做及完全独立的手机交付仍为影片展示的设计方向。Grok Build 为预留角色。
+
+## 来源与许可
+
+前端采用 CopilotKit/OpenBot 提交 cdd8c3869fed377fefb413fc7aa6cbb735e97579 中工作台实际使用的组件与主题，保留 [原许可](LICENSE)。团队标识、字体及其他依赖的许可见 [第三方说明](dist/THIRD-PARTY-NOTICES.txt) 与 licenses 目录。第三方许可仅适用于相应素材与代码。
+
+个人登录信息、工作单原件、客户端缓存、服务密钥、运行数据库与宣传片母版均不在开发包内。请勿提交 work、outputs、私有配置或会话记录。
